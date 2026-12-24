@@ -1,0 +1,12 @@
+# Local development database only. Production uses a managed Postgres in a Canada region (spec §2).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: canmerge
+      POSTGRES_PASSWORD: canmerge-local
+      POSTGRES_DB: canmerge
+    ports: ["5433:5432"]
+    volumes: [canmerge-db:/var/lib/postgresql/data]
+volumes:
+  canmerge-db:

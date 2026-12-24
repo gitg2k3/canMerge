@@ -1,0 +1,659 @@
+{
+ "_about": "CRS fixture profiles. expectedTotal was hand-computed from lib/eligibility/rules.config.ts (IRCC CRS page, Page details 2026-11-03). VERIFY: an RCIC enters each profile into IRCC's official CRS tool and sets irccToolChecked=true.",
+ "profiles": [
+  {
+   "id": "p01",
+   "note": "single 29, bachelor's, CLB 9, 3 yrs foreign",
+   "expectedTotal": 429,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 29,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 3,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.0,
+      "l": 8.0,
+      "r": 7.0,
+      "w": 7.0
+     }
+    }
+   }
+  },
+  {
+   "id": "p02",
+   "note": "single 30, master's, CLB 8, 1 yr Canadian, 2 foreign",
+   "expectedTotal": 448,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 30,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "masters",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 1,
+    "foreignWorkYears": 2,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 6.5,
+      "l": 7.5,
+      "r": 6.5,
+      "w": 6.5
+     }
+    }
+   }
+  },
+  {
+   "id": "p03",
+   "note": "married + accompanying spouse, 33, CELPIP 9, 2 yrs Canadian",
+   "expectedTotal": 429,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 33,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "married",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 2,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "CELPIP",
+     "scores": {
+      "s": 9,
+      "l": 9,
+      "r": 9,
+      "w": 9
+     }
+    },
+    "spouseAccompanying": true,
+    "spouse": {
+     "education": {
+      "level": "bachelors"
+     },
+     "language": {
+      "test": "CELPIP",
+      "scores": {
+       "s": 7,
+       "l": 7,
+       "r": 7,
+       "w": 7
+      }
+     },
+     "canadianWorkYears": 1
+    }
+   }
+  },
+  {
+   "id": "p04",
+   "note": "single 25, two credentials, CLB 10, 3 yrs Canadian high-wage 2x",
+   "expectedTotal": 558,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 25,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "two_or_more",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 3,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 8.0,
+      "l": 8.5,
+      "r": 8.0,
+      "w": 7.5
+     }
+    },
+    "canadianHighWage": "2x"
+   }
+  },
+  {
+   "id": "p05",
+   "note": "single 45, PhD, CLB 9, 10 yrs foreign, nominated",
+   "expectedTotal": 974,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 45,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "phd",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 10,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.0,
+      "l": 8.0,
+      "r": 7.0,
+      "w": 7.0
+     }
+    },
+    "provincialNomination": true
+   }
+  },
+  {
+   "id": "p06",
+   "note": "single 22, high school, CLB 7, 1 yr foreign",
+   "expectedTotal": 221,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 22,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "secondary",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 1,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 6.0,
+      "l": 6.0,
+      "r": 6.0,
+      "w": 6.0
+     }
+    }
+   }
+  },
+  {
+   "id": "p07",
+   "note": "single 31, bachelor's, PTE CLB 9, 1 yr Canadian, 2x job offer",
+   "expectedTotal": 481,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 31,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 1,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "PTE",
+     "scores": {
+      "s": 84,
+      "l": 82,
+      "r": 78,
+      "w": 88
+     }
+    },
+    "jobOffer": {
+     "wage": "2x"
+    }
+   }
+  },
+  {
+   "id": "p08",
+   "note": "single 28, CELPIP 10 + TCF NCLC 9 second",
+   "expectedTotal": 465,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 28,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "CELPIP",
+     "scores": {
+      "s": 10,
+      "l": 10,
+      "r": 10,
+      "w": 10
+     }
+    },
+    "secondLanguage": {
+     "test": "TCF",
+     "scores": {
+      "s": 14,
+      "l": 523,
+      "r": 524,
+      "w": 14
+     }
+    }
+   }
+  },
+  {
+   "id": "p09",
+   "note": "single 35, two-year, TEF NCLC 7 only, 1 Canadian + 2 foreign",
+   "expectedTotal": 360,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 35,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "two_year",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 1,
+    "foreignWorkYears": 2,
+    "language": {
+     "test": "TEF",
+     "scores": {
+      "s": 310,
+      "l": 249,
+      "r": 207,
+      "w": 310
+     }
+    }
+   }
+  },
+  {
+   "id": "p10",
+   "note": "single 26, Canadian 4-yr bachelor's, CLB 9, 1 yr Canadian, sibling",
+   "expectedTotal": 477,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 26,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": true,
+     "ecaDone": true,
+     "canadianCredentialYears": 4
+    },
+    "canadianWorkYears": 1,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.0,
+      "l": 8.0,
+      "r": 7.0,
+      "w": 7.0
+     }
+    },
+    "siblingInCanada": true
+   }
+  },
+  {
+   "id": "p11",
+   "note": "single 40, one-year, CLB 5, trades certificate",
+   "expectedTotal": 189,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 40,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "one_year",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 5,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 5.0,
+      "l": 5.0,
+      "r": 4.0,
+      "w": 5.0
+     }
+    },
+    "certificateOfQualification": true
+   }
+  },
+  {
+   "id": "p12",
+   "note": "age 17, high school, CELPIP 7",
+   "expectedTotal": 98,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 17,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "secondary",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "CELPIP",
+     "scores": {
+      "s": 7,
+      "l": 7,
+      "r": 7,
+      "w": 7
+     }
+    }
+   }
+  },
+  {
+   "id": "p13",
+   "note": "married to a Canadian (scores as single), 29, master's, CLB 9",
+   "expectedTotal": 419,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 29,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "married",
+    "education": {
+     "level": "masters",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.0,
+      "l": 8.0,
+      "r": 7.0,
+      "w": 7.0
+     }
+    },
+    "spouseAccompanying": true,
+    "spouseIsCanadian": true,
+    "spouse": {
+     "education": {
+      "level": "phd"
+     },
+     "language": {
+      "test": "CELPIP",
+      "scores": {
+       "s": 10,
+       "l": 10,
+       "r": 10,
+       "w": 10
+      }
+     },
+     "canadianWorkYears": 5
+    }
+   }
+  },
+  {
+   "id": "p14",
+   "note": "common-law + spouse, 38, PhD, CLB 10, 5 Canadian (1.5x), 3 foreign",
+   "expectedTotal": 573,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 38,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "common_law",
+    "education": {
+     "level": "phd",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 5,
+    "foreignWorkYears": 3,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 8.0,
+      "l": 8.5,
+      "r": 8.0,
+      "w": 7.5
+     }
+    },
+    "spouseAccompanying": true,
+    "canadianHighWage": "1.5x",
+    "spouse": {
+     "education": {
+      "level": "masters"
+     },
+     "language": {
+      "test": "IELTS",
+      "scores": {
+       "s": 7.0,
+       "l": 8.0,
+       "r": 7.0,
+       "w": 7.0
+      }
+     },
+     "canadianWorkYears": 6
+    }
+   }
+  },
+  {
+   "id": "p15",
+   "note": "single 30, bachelor's, mixed IELTS (10/7/10/8)",
+   "expectedTotal": 346,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 30,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.5,
+      "l": 6.0,
+      "r": 8.0,
+      "w": 6.5
+     }
+    }
+   }
+  },
+  {
+   "id": "p16",
+   "note": "single 44, high school, below CLB 4",
+   "expectedTotal": 36,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 44,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "secondary",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 3.5,
+      "l": 4.0,
+      "r": 3.0,
+      "w": 3.5
+     }
+    }
+   }
+  },
+  {
+   "id": "p17",
+   "note": "single 29, master's, no language test, 2 yrs Canadian",
+   "expectedTotal": 348,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 29,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "masters",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 2,
+    "foreignWorkYears": 0,
+    "language": {}
+   }
+  },
+  {
+   "id": "p18",
+   "note": "single 27, CLB 9, 7 yrs Canadian 2x high-wage + 2x offer (either/or, capped)",
+   "expectedTotal": 554,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 27,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 7,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "IELTS",
+     "scores": {
+      "s": 7.0,
+      "l": 8.0,
+      "r": 7.0,
+      "w": 7.0
+     }
+    },
+    "canadianHighWage": "2x",
+    "jobOffer": {
+     "wage": "2x"
+    }
+   }
+  },
+  {
+   "id": "p19",
+   "note": "married + spouse, no spouse details, 34, CELPIP 8",
+   "expectedTotal": 288,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 34,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "married",
+    "education": {
+     "level": "bachelors",
+     "inCanada": false,
+     "ecaDone": true
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "CELPIP",
+     "scores": {
+      "s": 8,
+      "l": 8,
+      "r": 8,
+      "w": 8
+     }
+    },
+    "spouseAccompanying": true
+   }
+  },
+  {
+   "id": "p20",
+   "note": "single 24, TCF NCLC 10 first, IELTS CLB 4 second, 2-yr Canadian credential",
+   "expectedTotal": 431,
+   "irccToolChecked": false,
+   "answers": {
+    "goal": "pr",
+    "age": 24,
+    "citizenship": "IN",
+    "residence": "IN",
+    "maritalStatus": "single",
+    "education": {
+     "level": "bachelors",
+     "inCanada": true,
+     "ecaDone": true,
+     "canadianCredentialYears": 2
+    },
+    "canadianWorkYears": 0,
+    "foreignWorkYears": 0,
+    "language": {
+     "test": "TCF",
+     "scores": {
+      "s": 16,
+      "l": 549,
+      "r": 549,
+      "w": 16
+     }
+    },
+    "secondLanguage": {
+     "test": "IELTS",
+     "scores": {
+      "s": 4.0,
+      "l": 4.5,
+      "r": 3.5,
+      "w": 4.0
+     }
+    }
+   }
+  }
+ ]
+}

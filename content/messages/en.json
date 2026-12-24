@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "title": "CanMerge Immigration — Your path to Canada, planned and priced",
+    "description": "Licensed Canadian immigration consultants in Brampton. Fixed fees, free eligibility check and tools for study, work, PR, family and citizenship."
+  },
+  "nav": {
+    "goals": "Goals",
+    "tools": "Tools",
+    "pricing": "Pricing",
+    "team": "Team",
+    "stories": "Stories",
+    "updates": "Updates",
+    "book": "Book a call",
+    "menu": "Menu",
+    "close": "Close menu",
+    "notSure": "Not sure? Check eligibility",
+    "skip": "Skip to main content",
+    "language": "Language"
+  },
+  "cta": {
+    "check": "Check my eligibility",
+    "orBook": "or book a call",
+    "whatsapp": "WhatsApp us",
+    "call": "Call us"
+  },
+  "licence": {
+    "text": "Regulated Canadian Immigration Consultants",
+    "rcic": "RCIC #",
+    "verify": "Verify on the CICC register"
+  },
+  "consent": {
+    "title": "Cookies",
+    "body": "Essential cookies run this site. With your OK we'd also use analytics cookies to improve it. Change this any time.",
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "preferences": "Preferences",
+    "save": "Save preferences",
+    "essential": "Essential (always on)",
+    "analytics": "Analytics",
+    "marketing": "Marketing"
+  },
+  "preview": "Preview build: names, prices and figures are placeholders, not real claims.",
+  "footer": {
+    "goals": "Goals",
+    "tools": "Free tools",
+    "company": "Company",
+    "office": "Office",
+    "official": "Official resources",
+    "legal": "Legal",
+    "about": "About",
+    "careers": "Careers",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "disclaimer": "Disclaimer",
+    "complaints": "Complaints",
+    "accessibility": "Accessibility",
+    "cookies": "Cookies",
+    "ircc": "Immigration, Refugees and Citizenship Canada",
+    "register": "CICC public register",
+    "oinp": "Ontario Immigrant Nominee Program"
+  },
+  "tools": {
+    "crs-calculator": "CRS calculator",
+    "draw-checker": "Draw checker",
+    "proof-of-funds": "Proof-of-funds",
+    "citizenship-days": "Citizenship days"
+  },
+  "notFound": {
+    "title": "We couldn't find that page",
+    "body": "It may have moved. Try one of these, or start the free eligibility check.",
+    "search": "Search the site"
+  }
+}
