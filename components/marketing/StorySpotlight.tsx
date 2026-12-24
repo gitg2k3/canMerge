@@ -38,7 +38,7 @@ export function StorySpotlight({
     .join(" · ");
 
   return (
-    <div className="overflow-hidden rounded-[var(--radius-lg)] bg-dark text-white shadow-[var(--shadow-float)]">
+    <div data-reveal="up" className="overflow-hidden rounded-[var(--radius-lg)] bg-dark text-white shadow-[var(--shadow-float)]">
       <div className="grid lg:grid-cols-12" aria-live="polite">
         <div className="flex flex-col justify-between gap-8 p-7 sm:p-10 lg:col-span-7 lg:p-11">
           <div>
@@ -48,13 +48,13 @@ export function StorySpotlight({
             <span aria-hidden className="mt-5 block font-serif text-5xl leading-none font-bold text-rose-soft">
               “
             </span>
-            <blockquote className="mt-2 text-xl leading-[1.5] font-normal tracking-[-0.015em] text-white sm:text-[23px]">
+            <blockquote key={index} className="swap-in mt-2 text-xl leading-[1.5] font-normal tracking-[-0.015em] text-white sm:text-[23px]">
               {active.story.quote}
             </blockquote>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
-            <div className="min-w-0">
+            <div key={index} className="swap-in min-w-0">
               <p className="text-[15px] font-semibold text-white">{active.story.displayName}</p>
               <p className="mt-0.5 text-[13px] text-white/75">
                 From {active.story.originCountry} · {active.story.language}
@@ -91,7 +91,7 @@ export function StorySpotlight({
         </div>
 
         <div className="band-deep flex flex-col justify-between gap-7 rounded-none p-7 sm:p-10 lg:col-span-5 lg:p-11">
-          <div className="space-y-3.5">
+          <div key={index} className="swap-in space-y-3.5">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-rose-soft">
               Pathway &amp; outcome
             </p>

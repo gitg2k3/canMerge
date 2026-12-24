@@ -8,6 +8,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
   const isHome = pathname === "/" || locales.some((l) => pathname === `/${l}`);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
   // The transparent home header turns solid while the mobile menu is open. `toggle` doesn't bubble, so capture it.
@@ -19,10 +20,24 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const el = ref.current;
+    let last = window.scrollY;
+    // Slides away while scrolling down, returns on scroll up; stays while a menu is open or the keyboard is in it.
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      if (Math.abs(y - last) <= 8) return;
+      setHidden(y > last && y > 120 && !el?.querySelector("details[open], :focus-visible"));
+      last = y;
+    };
+    const show = () => setHidden(false);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    el?.addEventListener("focusin", show);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      el?.removeEventListener("focusin", show);
+    };
   }, []);
 
   const overlay = isHome && !scrolled && !menuOpen;
@@ -31,7 +46,7 @@ export function HeaderFrame({ children }: { children: ReactNode }) {
     <header
       ref={ref}
       data-overlay={overlay ? "true" : "false"}
-      className={`group/hdr sticky top-0 z-40 transition-colors duration-200 ${
+      className={`group/hdr sticky top-0 z-40 transition-[translate,background-color,border-color] duration-200 ${hidden ? "-translate-y-full" : ""} ${
         overlay
           ? "h-[90px] -mb-[90px] bg-transparent pt-2.5 text-white sm:h-[100px] sm:-mb-[100px] sm:pt-5"
           : `${isHome ? "-mb-20 " : ""}h-20 border-b border-line bg-bg/95 text-ink backdrop-blur-md`

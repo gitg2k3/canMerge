@@ -321,7 +321,7 @@ export default async function UpdatesPage({ params, searchParams }: PageProps<"/
               {feed.map((u) => (
                 <li
                   key={u.slug}
-                  className="group relative flex flex-col justify-between gap-6 rounded-[var(--radius-lg)] border border-line bg-bg p-7 shadow-[var(--shadow-card)] transition-colors hover:border-accent/40"
+                  className="card-fill group relative flex flex-col justify-between gap-6 rounded-[var(--radius-lg)] border border-line bg-bg p-7 shadow-[var(--shadow-card)]"
                 >
                   <div className="space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -333,7 +333,7 @@ export default async function UpdatesPage({ params, searchParams }: PageProps<"/
                       </time>
                     </div>
                     <h3 className="text-[20px] leading-[1.35] font-medium tracking-[-0.015em] text-ink">
-                      <Link href={p(`/updates/${u.slug}`)} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
+                      <Link href={p(`/updates/${u.slug}`)} className="text-ink no-underline after:absolute after:inset-0">
                         {u.title}
                       </Link>
                     </h3>
@@ -352,7 +352,7 @@ export default async function UpdatesPage({ params, searchParams }: PageProps<"/
                     <span className="text-[14px] font-medium text-accent">Read update</span>
                     <span
                       aria-hidden
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-ink transition-colors group-hover:bg-dark group-hover:text-white"
+                      className="btn-arrow bg-muted"
                     >
                       <ArrowUpRight />
                     </span>

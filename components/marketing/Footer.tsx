@@ -7,7 +7,7 @@ import { DrawAlertsForm } from "./DrawAlertsForm";
 import { Logo } from "./Header";
 import { QuickConnectForm } from "./QuickConnectForm";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { ArrowUpRight, PhoneIcon } from "./icons";
+import { ArrowUpRight, PhoneIcon, StarMark } from "./icons";
 import { cad } from "./sections";
 
 export function Footer({ locale, t, goals, settings }: { locale: Locale; t: Dictionary; goals: Goal[]; settings: Settings }) {
@@ -51,9 +51,10 @@ export function Footer({ locale, t, goals, settings }: { locale: Locale; t: Dict
   return (
     <div className="mt-20 space-y-5 sm:mt-24">
       {/* 9. Paper-styled split Pre-Footer "Schedule consultation / Let's Connect" */}
-      <section aria-labelledby="prefooter-title" className="container-inset band-deep relative isolate overflow-hidden">
+      <section aria-labelledby="prefooter-title" id="prefooter" className="container-inset band-deep relative isolate overflow-hidden">
         <Image src={stockImages.passport.src} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-20" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(125deg,rgba(110,15,20,0.96)_0%,rgba(29,29,31,0.94)_100%)]" />
+        <StarMark className="star-turn -bottom-24 left-[26%] hidden h-80 w-80 opacity-30 lg:block" />
         <div className="container-page grid items-center gap-10 py-14 sm:py-16 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-8 lg:col-span-5">
             <div>

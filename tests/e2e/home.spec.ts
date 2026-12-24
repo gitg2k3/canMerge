@@ -29,6 +29,60 @@ test.describe("home at 375×812 (§5.2)", () => {
   });
 });
 
+test("header hides on scroll down, returns on scroll up, and never hides from keyboard focus", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const header = page.locator("header").first();
+  await page.mouse.wheel(0, 900);
+  await expect(header).not.toBeInViewport();
+  await page.mouse.wheel(0, -200);
+  await expect(header).toBeInViewport();
+  await page.mouse.wheel(0, 600);
+  await expect(header).not.toBeInViewport();
+  await header.getByRole("link", { name: "Pricing" }).first().focus();
+  await expect(header).toBeInViewport();
+});
+
+test("Goals menu opens on hover, survives a click, fits the screen and closes on leave", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const menu = page.locator("header nav[aria-label=Main] details");
+  const label = menu.locator("summary");
+  const panel = menu.locator("> div");
+  await label.hover();
+  await expect(panel).toBeVisible();
+  await label.click();
+  await expect(panel).toBeVisible();
+  expect(await panel.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0);
+  await panel.getByRole("link", { name: "Express Entry", exact: true }).hover({ force: true });
+  await page.waitForTimeout(500);
+  await expect(panel).toBeVisible();
+  await page.mouse.move(640, 715);
+  await expect(panel).toBeHidden();
+  await label.press("Enter");
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+});
+
+test("hero tabs switch the headline", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Fixed Written Fees" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("One Fixed Fee, Agreed in Writing");
+});
+
+test("blocks below the fold reveal on scroll and end fully visible", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const title = page.locator("#insights-title");
+  await expect(title).toHaveCSS("opacity", "0");
+  await title.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 300);
+  await expect(title).toHaveCSS("opacity", "1");
+});
+
 test("C12: no analytics requests before consent; Reject as prominent as Accept", async ({ page }) => {
   const hits: string[] = [];
   page.on("request", (r) => ANALYTICS.test(r.url()) && hits.push(r.url()));
@@ -56,6 +110,7 @@ test("unknown URL returns the 404 page", async ({ page }) => {
 for (const width of [375, 1280]) {
   test(`axe: no serious or critical issues on home at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     const bad = violations.filter((v) => v.impact === "serious" || v.impact === "critical");

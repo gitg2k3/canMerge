@@ -449,11 +449,11 @@ export default async function PricingPage({ params }: PageProps<"/[locale]/prici
             Government fees are paid directly to IRCC or the province. Our professional fees are quoted upfront in
             writing.
           </p>
-          <Link href={p("/book")} className="group mt-7 inline-flex items-center gap-1.5 rounded-full no-underline">
+          <Link href={p("/book")} className="group mt-7 inline-flex items-center rounded-full no-underline">
             <span className="btn btn-primary">Schedule a call</span>
             <span
               aria-hidden
-              className="btn-arrow border-transparent bg-accent text-white group-hover:bg-accent-hover"
+              className="btn-arrow border-transparent bg-accent text-white group-hover:bg-dark"
             >
               <ArrowUpRight />
             </span>

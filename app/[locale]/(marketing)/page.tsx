@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { HeroGoalRoute, type RouteInfo } from "@/components/marketing/HeroGoalRoute";
 import { ScriptCycler } from "@/components/marketing/ScriptCycler";
 import { StorySpotlight } from "@/components/marketing/StorySpotlight";
-import { cad, date, StoriesNote } from "@/components/marketing/sections";
+import { cad, date, GoalTiles, StoriesNote } from "@/components/marketing/sections";
 import {
   Award,
   BarChart3,
@@ -18,7 +18,7 @@ import {
   Users,
 } from "lucide-react";
 import { ArrowUpRight } from "@/components/marketing/icons";
-import { stockImages } from "@/lib/data/fixtures/stockImages";
+import { goalImages, stockImages } from "@/lib/data/fixtures/stockImages";
 import {
   IRCC,
   fromPrice,
@@ -101,7 +101,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       href: p("/pr"),
       price: guidedFrom !== null ? `From ${cad(guidedFrom)} CAD` : "Fixed written fee",
       image: stockImages.hero.src,
-      tone: "photo" as const,
       icon: <Award size={18} strokeWidth={1.9} className="text-white" aria-hidden />,
     },
     {
@@ -109,8 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       body: "Study permits, extensions & post-graduation work.",
       href: p("/study"),
       price: diyFrom !== null ? `From ${cad(diyFrom)} CAD` : "Fixed written fee",
-      image: stockImages.office.src,
-      tone: "photo" as const,
+      image: goalImages.study.src,
       icon: <GraduationCap size={18} strokeWidth={1.9} className="text-white" aria-hidden />,
     },
     {
@@ -119,7 +117,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       href: p("/work"),
       price: guidedFrom !== null ? `From ${cad(guidedFrom)} CAD` : "Fixed written fee",
       image: stockImages.passport.src,
-      tone: "photo" as const,
       icon: <Briefcase size={18} strokeWidth={1.9} className="text-white" aria-hidden />,
     },
     {
@@ -127,9 +124,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       body: "Spousal sponsorship, super visa & GCMS refusal reviews.",
       href: p("/family"),
       price: diyFrom !== null ? `From ${cad(diyFrom)} CAD` : "Fixed written fee",
-      image: null,
-      tone: "crimson" as const,
-      icon: <HeartHandshake size={18} strokeWidth={1.9} className="text-accent" aria-hidden />,
+      image: goalImages.family.src,
+      icon: <HeartHandshake size={18} strokeWidth={1.9} className="text-white" aria-hidden />,
     },
   ];
 
@@ -137,32 +133,32 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     {
       title: "Deep expertise",
       body: "Licensed RCIC counsel across Express Entry, provincial nominees, work, study, and refusals.",
-      icon: <Sparkles size={20} strokeWidth={1.8} className="text-accent" aria-hidden />,
+      icon: <Sparkles size={24} strokeWidth={1.8} className="text-rose-soft" aria-hidden />,
     },
     {
       title: "Collaborative approach",
       body: "One dedicated consultant and tailored document checklist built specifically around your case.",
-      icon: <Users size={20} strokeWidth={1.8} className="text-accent" aria-hidden />,
+      icon: <Users size={24} strokeWidth={1.8} className="text-rose-soft" aria-hidden />,
     },
     {
       title: "Philosophy of evidence",
       body: "Every pathway check and CRS estimate is grounded in verified IRCC rules and recent draw rounds.",
-      icon: <BarChart3 size={20} strokeWidth={1.8} className="text-accent" aria-hidden />,
+      icon: <BarChart3 size={24} strokeWidth={1.8} className="text-rose-soft" aria-hidden />,
     },
     {
       title: "Transparent fixed fees",
       body: "Fixed written professional quotes in CAD before you begin, with clear milestone billing.",
-      icon: <ShieldCheck size={20} strokeWidth={1.8} className="text-accent" aria-hidden />,
+      icon: <ShieldCheck size={24} strokeWidth={1.8} className="text-rose-soft" aria-hidden />,
     },
   ];
 
   const insightItems = [
-    ...guides.slice(0, 2).map((g, i) => ({
+    ...guides.slice(0, 2).map((g) => ({
       tag: g.goal === "pr" ? "Express Entry" : g.goal === "citizenship" ? "Citizenship" : g.goal.toUpperCase(),
       meta: `${g.readTime} min read`,
       title: g.title,
       href: p(`/guides/${g.slug}`),
-      image: i === 0 ? stockImages.hero.src : stockImages.office.src,
+      image: goalImages[g.goal].src,
     })),
     ...(guides.length < 2 && updates[0]
       ? [
@@ -183,14 +179,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <>
       {/* 1. Paper-framed Hero + interactive Goal Picker & Route Card */}
       <HeroGoalRoute
-        heading={
-          <h1 id="hero-title" className="max-w-3xl font-medium leading-[1.06] tracking-[-0.03em]">
-            {home.hero.title} <ScriptCycler words={home.hero.scriptWords} className="text-rose-soft" />
-            <span aria-hidden className="ml-4 hidden h-[2px] w-20 bg-brand align-middle md:inline-block lg:w-28" />
-          </h1>
-        }
+        slides={[
+          {
+            tab: "Licensed RCIC Practice",
+            meta: primaryRcic,
+            image: stockImages.hero,
+            heading: (
+              <>
+                {home.hero.title} <ScriptCycler words={home.hero.scriptWords} className="text-rose-soft" />
+                <span aria-hidden className="ml-4 hidden h-[2px] w-20 bg-brand align-middle md:inline-block lg:w-28" />
+              </>
+            ),
+          },
+          { tab: "Express Entry & PNP", image: stockImages.parliament, heading: "Express Entry and PNP, Planned Step by Step" },
+          { tab: "Fixed Written Fees", image: stockImages.paperwork, heading: "One Fixed Fee, Agreed in Writing" },
+        ]}
         subtitle={home.hero.subtitle}
-        image={stockImages.hero}
         routes={routes}
         checkHref={p("/check")}
         bookHref={p("/book")}
@@ -207,16 +211,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section aria-label="Highlights" className="container-inset mt-12 sm:mt-16">
         <div className="container-page grid gap-5 lg:grid-cols-3">
           {/* Card 1: Who We Are */}
-          <article className="group relative flex min-h-[450px] flex-col justify-between gap-5 rounded-[var(--radius-lg)] bg-muted p-7">
+          <article className="card-fill group relative flex min-h-[450px] flex-col justify-between gap-5 rounded-[var(--radius-lg)] bg-muted p-7">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="eyebrow bg-bg">Who we are</span>
-                <span aria-hidden className="btn-arrow h-10 w-10 bg-bg group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                <span aria-hidden className="btn-arrow h-10 w-10 bg-bg">
                   <ArrowUpRight />
                 </span>
               </div>
               <h2 className="mt-5 text-[22px] font-medium leading-[28px] tracking-[-0.015em] text-ink">
-                <Link href={p("/about")} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
+                <Link href={p("/about")} className="text-ink no-underline after:absolute after:inset-0">
                   Licensed Canadian Immigration Consultants in Brampton
                 </Link>
               </h2>
@@ -227,7 +231,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 alt={stockImages.office.alt}
                 fill
                 sizes="(min-width: 1024px) 30vw, 100vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="object-cover"
               />
             </div>
           </article>
@@ -266,7 +270,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 </h2>
                 <span
                   aria-hidden
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-bg text-accent transition-transform group-hover:scale-105"
+                  className="btn-arrow border-transparent text-accent group-hover:bg-dark group-hover:text-white"
                 >
                   <ArrowUpRight />
                 </span>
@@ -275,16 +279,16 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </article>
 
           {/* Card 3: Free Tools & Latest Draw */}
-          <article className="group relative flex min-h-[450px] flex-col justify-between gap-5 rounded-[var(--radius-lg)] bg-muted p-7">
+          <article className="card-fill group relative flex min-h-[450px] flex-col justify-between gap-5 rounded-[var(--radius-lg)] bg-muted p-7">
             <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="eyebrow bg-bg">Free tools</span>
-                <span aria-hidden className="btn-arrow h-10 w-10 bg-bg group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                <span aria-hidden className="btn-arrow h-10 w-10 bg-bg">
                   <ArrowUpRight />
                 </span>
               </div>
               <h2 className="mt-5 text-[22px] font-medium leading-[28px] tracking-[-0.015em] text-ink">
-                <Link href={p("/tools/draw-checker")} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
+                <Link href={p("/tools/draw-checker")} className="text-ink no-underline after:absolute after:inset-0">
                   CRS Score Calculator &amp; Draw Checker
                 </Link>
               </h2>
@@ -320,7 +324,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 3. Services & Pathways Warm-Stone Panel */}
-      <section aria-labelledby="pathways-title" className="container-inset panel mt-16 py-14 sm:mt-20 sm:py-16">
+      <section aria-labelledby="pathways-title" className="container-inset mt-16 rounded-[var(--radius-xl)] bg-[linear-gradient(180deg,var(--bg-muted)_0%,var(--bg)_100%)] py-14 sm:mt-20 sm:py-20">
         <div className="container-page flex flex-col items-center gap-10">
           <div className="max-w-2xl text-center">
             <p className="eyebrow bg-bg">Services &amp; pathways</p>
@@ -331,40 +335,29 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
           <div className="grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {pathwayCards.map((card) => (
-              <article
-                key={card.title}
-                className="group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-bg transition-colors hover:border-accent"
-              >
-                <div className="relative h-52 overflow-hidden bg-dark">
-                  {card.tone === "photo" && card.image ? (
-                    <Image
-                      src={card.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 22vw, 50vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[linear-gradient(145deg,#6e0f14_0%,#c8161d_100%)]">
-                      <span className="text-2xl font-medium tracking-tight text-white/25">RCIC · CICC</span>
-                    </div>
-                  )}
+              <article key={card.title} className="card-fill group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-muted">
+                <div className="relative h-64 overflow-hidden rounded-[var(--radius-lg)] bg-dark lg:h-[340px]">
+                  <Image src={card.image} alt="" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
                   <span
                     aria-hidden
-                    className={`absolute top-4 left-4 flex h-10 w-10 items-center justify-center rounded-full ${
-                      card.tone === "crimson" ? "bg-bg" : "bg-accent"
-                    }`}
+                    data-reveal="zoom"
+                    className="absolute top-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-fill"
                   >
                     {card.icon}
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-3 p-5">
                   <div>
-                    <h3 className="text-[19px] font-medium leading-snug text-ink">
-                      <Link href={card.href} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
-                        {card.title}
-                      </Link>
-                    </h3>
+                    <div className="flex items-center justify-between gap-3">
+                      <h3 className="text-[19px] font-medium leading-snug text-ink">
+                        <Link href={card.href} className="text-ink no-underline after:absolute after:inset-0">
+                          {card.title}
+                        </Link>
+                      </h3>
+                      <span aria-hidden className="btn-arrow">
+                        <ArrowUpRight />
+                      </span>
+                    </div>
                     <p className="mt-1.5 text-[14px] leading-[20px] text-ink-muted">{card.body}</p>
                   </div>
                   <p className="font-mono text-[12px] font-semibold text-accent">{card.price}</p>
@@ -373,9 +366,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             ))}
           </div>
 
-          <Link href={p("/pricing")} className="group inline-flex items-center gap-1.5 rounded-full no-underline">
+          <Link href={p("/pricing")} className="group inline-flex items-center rounded-full no-underline">
             <span className="btn btn-primary">View all pathways</span>
-            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-accent-hover">
+            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-dark">
               <ArrowUpRight />
             </span>
           </Link>
@@ -383,79 +376,81 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
 
       {/* 4. Our Philosophy, 4 Pillars, 4 Stat Counters & Appointment Banner */}
-      <section aria-labelledby="philosophy-title" className="container-page mt-16 space-y-10 sm:mt-24">
-        <div className="max-w-3xl">
+      <section aria-labelledby="philosophy-title" className="container-inset band-deep mt-16 py-14 sm:mt-24 sm:py-20">
+        <div className="container-page">
           <p className="eyebrow">Our philosophy</p>
-          <h2 id="philosophy-title" className="mt-4">
-            Strategic Guidance That Shapes Your Canadian{" "}
-            <span className="inline-flex items-center gap-4">
-              <span>Trajectory</span>
-              <span aria-hidden className="hidden h-[2px] w-24 bg-brand sm:inline-block" />
-            </span>
+          <h2 id="philosophy-title" className="mt-5 max-w-3xl text-white">
+            Strategic Guidance That Shapes Your Canadian Trajectory
           </h2>
-        </div>
-
-        <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((pillar) => (
-            <div key={pillar.title} className="flex flex-col gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius)] bg-muted">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {pillars.map((pillar) => (
+              <div
+                key={pillar.title}
+                data-reveal="up"
+                className="flex flex-col gap-4 rounded-[var(--radius-lg)] border border-white/15 bg-white/[0.07] p-6 sm:p-7"
+              >
                 {pillar.icon}
+                <h3 className="text-lg font-medium text-white">{pillar.title}</h3>
+                <p className="text-[14px] leading-[22px] text-white/85">{pillar.body}</p>
               </div>
-              <h3 className="text-lg font-medium text-ink">{pillar.title}</h3>
-              <p className="text-[14px] leading-[22px] text-ink-muted">{pillar.body}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      </section>
 
-        <dl className="grid grid-cols-2 gap-7 border-t border-line pt-8 md:grid-cols-4">
-          <div>
+      <section aria-label="Practice at a glance" className="container-page mt-10 space-y-12 sm:mt-14 sm:space-y-16">
+        <dl className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
+          <div data-reveal="up" className="flex flex-col-reverse justify-end gap-2.5 border-l border-line pl-4">
             <dt className="text-sm text-ink-muted">Years serving clients since {settings.foundedYear}</dt>
-            <dd className="mt-1 text-4xl font-medium tracking-[-0.03em] text-ink">{yearsOperating}+</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-ink-muted">
-              {settings.consultLength}-min consult · {settings.feeCreditDays}-day fee credit
-            </dt>
-            <dd className="mt-1 text-4xl font-medium tracking-[-0.03em] text-accent">{cad(settings.consultPrice)}</dd>
-          </div>
-          <div>
-            <dt className="text-sm text-ink-muted">Licensed RCICs &amp; pathway hubs</dt>
-            <dd className="mt-1 text-4xl font-medium tracking-[-0.03em] text-ink">
-              {rcicCount} · {goals.length}
+            <dd className="self-start rounded-[var(--radius)] bg-muted px-3 py-1.5 text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+              {yearsOperating}<span className="text-accent">+</span>
             </dd>
           </div>
-          <div>
+          <div data-reveal="up" className="flex flex-col-reverse justify-end gap-2.5 border-l border-line pl-4">
+            <dt className="text-sm text-ink-muted">{settings.consultLength}-min consult · {settings.feeCreditDays}-day fee credit</dt>
+            <dd className="self-start rounded-[var(--radius)] bg-muted px-3 py-1.5 text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+              <span className="text-accent">{cad(settings.consultPrice)}</span>
+            </dd>
+          </div>
+          <div data-reveal="up" className="flex flex-col-reverse justify-end gap-2.5 border-l border-line pl-4">
+            <dt className="text-sm text-ink-muted">Licensed RCICs &amp; pathway hubs</dt>
+            <dd className="self-start rounded-[var(--radius)] bg-muted px-3 py-1.5 text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+              {rcicCount} <span className="text-accent">·</span> {goals.length}
+            </dd>
+          </div>
+          <div data-reveal="up" className="flex flex-col-reverse justify-end gap-2.5 border-l border-line pl-4">
             <dt className="text-sm text-ink-muted">Written fixed fees before filing</dt>
-            <dd className="mt-1 text-4xl font-medium tracking-[-0.03em] text-ink">Fixed</dd>
+            <dd className="self-start rounded-[var(--radius)] bg-muted px-3 py-1.5 text-3xl font-medium tracking-[-0.03em] text-ink sm:text-4xl">
+              Fixed
+            </dd>
           </div>
         </dl>
 
-        <div className="relative isolate flex flex-col items-start justify-between gap-6 overflow-hidden rounded-[var(--radius-lg)] bg-[linear-gradient(120deg,#1d1d1f_0%,#6e0f14_100%)] p-8 text-white sm:flex-row sm:items-center sm:p-12">
-          <svg
-            aria-hidden
-            viewBox="0 0 120 120"
-            className="pointer-events-none absolute -right-6 -bottom-10 -z-10 h-52 w-52 text-brand opacity-25"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={16}
-            strokeLinecap="round"
-          >
-            <path d="M60 12v96M18.4 36l83.2 48M101.6 36 18.4 84" />
-          </svg>
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-rose-soft">
-              Regulated representation · RCIC #{primaryRcic}
-            </p>
-            <h3 className="mt-2 text-2xl font-normal tracking-[-0.02em] text-white sm:text-[32px] sm:leading-[38px]">
-              Helping Applicants Move Forward With Purpose
-            </h3>
+        <div
+          data-reveal="up"
+          className="relative isolate flex min-h-[380px] flex-col justify-between gap-10 overflow-hidden rounded-[var(--radius-lg)] bg-dark p-7 text-white sm:min-h-[460px] sm:p-10"
+        >
+          <Image src={stockImages.office.src} alt="" fill sizes="(min-width: 1280px) 1216px, 100vw" className="-z-20 object-cover" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(29,29,31,0.35)_0%,rgba(29,29,31,0.85)_100%)]" />
+          <span aria-hidden data-reveal="zoom" className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-accent">
+            <Compass size={24} strokeWidth={1.8} />
+          </span>
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-xl">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-rose-soft">
+                Regulated representation · RCIC #{primaryRcic}
+              </p>
+              <h3 className="mt-2 text-2xl font-medium text-white sm:text-[30px] sm:leading-[36px]">
+                Helping Applicants Move Forward With Purpose
+              </h3>
+            </div>
+            <Link href={p("/book")} className="group inline-flex shrink-0 items-center rounded-full no-underline">
+              <span className="btn bg-accent text-white group-hover:bg-white group-hover:text-dark">Set an appointment</span>
+              <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-white group-hover:text-dark">
+                <ArrowUpRight />
+              </span>
+            </Link>
           </div>
-          <Link href={p("/book")} className="group inline-flex shrink-0 items-center gap-1.5 rounded-full no-underline">
-            <span className="btn bg-bg px-6 text-ink group-hover:bg-rose-soft">Set an appointment</span>
-            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-white group-hover:text-dark">
-              <ArrowUpRight />
-            </span>
-          </Link>
         </div>
       </section>
 
@@ -469,7 +464,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
 
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-12">
-          <div className="relative min-h-[380px] overflow-hidden rounded-[var(--radius-lg)] bg-dark lg:col-span-5 lg:min-h-[420px]">
+          <div data-reveal="fade" className="relative min-h-[380px] overflow-hidden rounded-[var(--radius-lg)] bg-dark lg:col-span-5 lg:h-full">
             <Image src={stockImages.passport.src} alt={stockImages.passport.alt} fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover" />
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(29,29,31,0.08)_0%,rgba(29,29,31,0.88)_100%)]" />
             <div className="absolute inset-x-0 bottom-0 p-7 text-white">
@@ -481,7 +476,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </div>
 
           <div className="flex flex-col gap-6 lg:col-span-7">
-            <div className="grid gap-4 border-b border-line pb-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex items-center gap-3">
                 <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-muted text-accent">
                   <Compass size={18} strokeWidth={1.8} />
@@ -496,33 +491,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </div>
             </div>
 
-            <ul className="flex flex-wrap gap-2.5">
-              {goals.map((g) => {
-                const featured = g.slug === "pr";
-                return (
-                  <li key={g.slug}>
-                    <Link
-                      href={p(`/${g.slug}`)}
-                      className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4.5 py-2 text-[14px] font-medium no-underline transition-colors ${
-                        featured
-                          ? "bg-dark text-white hover:bg-accent"
-                          : "border border-line bg-muted text-ink hover:border-ink hover:bg-bg"
-                      }`}
-                    >
-                      <span>{g.title}</span>
-                      <span aria-hidden className={featured ? "text-rose-soft" : "text-accent"}>
-                        <ArrowUpRight />
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <GoalTiles goals={goals} href={p} />
 
             <div>
-              <Link href={p("/check")} className="group inline-flex items-center gap-1.5 rounded-full no-underline">
+              <Link href={p("/check")} className="group inline-flex items-center rounded-full no-underline">
                 <span className="btn btn-primary">Discover more</span>
-                <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-accent-hover">
+                <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-dark">
                   <ArrowUpRight />
                 </span>
               </Link>
@@ -561,58 +535,51 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       )}
 
       {/* 7. Our Latest Insights (Guides & Policy Updates) */}
-      <section aria-labelledby="insights-title" className="container-page mt-16 sm:mt-24">
-        <div className="grid items-start gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-4">
-            <p className="eyebrow self-start">Insights</p>
-            <h2 id="insights-title">Our Latest Insights</h2>
-            <p className="text-ink-muted">
+      <section
+        aria-labelledby="insights-title"
+        className="container-inset mt-16 rounded-[var(--radius-xl)] bg-[linear-gradient(180deg,var(--bg-muted)_0%,var(--bg)_100%)] py-14 sm:mt-24 sm:py-20"
+      >
+        <div className="container-page flex flex-col items-center gap-10">
+          <div className="max-w-xl text-center">
+            <p className="eyebrow bg-bg">Insights</p>
+            <h2 id="insights-title" className="mt-4">Our Latest Insights</h2>
+            <p className="mt-4 text-ink-muted">
               Plain-language guides, official IRCC draw breakdowns, and policy updates for applicants planning their move.
             </p>
-            <div className="mt-2">
-              <Link href={p("/updates")} className="group inline-flex items-center gap-1.5 rounded-full no-underline">
-                <span className="btn btn-primary">More insights</span>
-                <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-accent-hover">
-                  <ArrowUpRight />
-                </span>
-              </Link>
-            </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+          <div className="grid w-full gap-5 lg:grid-cols-2">
             {insightItems.map((item) => (
-              <article
-                key={item.href}
-                className="group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-muted transition-colors hover:bg-muted/80"
-              >
-                <div className="relative h-56 overflow-hidden bg-dark">
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 33vw, 100vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
+              <article key={item.href} className="card-fill group relative flex flex-col gap-5 rounded-[var(--radius-lg)] bg-muted p-5 sm:flex-row">
+                <div className="relative h-56 shrink-0 overflow-hidden rounded-[18px] bg-dark sm:h-auto sm:min-h-[290px] sm:w-[46%]">
+                  <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 22vw, 100vw" className="object-cover" />
                 </div>
-                <div className="flex flex-1 flex-col justify-between gap-4 p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="eyebrow bg-bg">{item.tag}</span>
-                    <span className="font-mono text-xs text-ink-muted">{item.meta}</span>
-                  </div>
-                  <div className="flex items-end justify-between gap-4">
-                    <h3 className="text-[21px] font-medium leading-[27px] text-ink">
-                      <Link href={item.href} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
+                <div className="flex flex-1 flex-col justify-between gap-6 sm:py-2">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="eyebrow bg-bg">{item.tag}</span>
+                      <span className="font-mono text-xs text-ink-muted">{item.meta}</span>
+                    </div>
+                    <h3 className="mt-5 text-[21px] font-medium leading-[27px] text-ink">
+                      <Link href={item.href} className="text-ink no-underline after:absolute after:inset-0">
                         {item.title}
                       </Link>
                     </h3>
-                    <span aria-hidden className="btn-arrow h-10 w-10 bg-bg group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-                      <ArrowUpRight />
-                    </span>
                   </div>
+                  <span aria-hidden className="btn-arrow self-end">
+                    <ArrowUpRight />
+                  </span>
                 </div>
               </article>
             ))}
           </div>
+
+          <Link href={p("/updates")} className="group inline-flex items-center rounded-full no-underline">
+            <span className="btn btn-primary">More insights</span>
+            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-dark">
+              <ArrowUpRight />
+            </span>
+          </Link>
         </div>
       </section>
 

@@ -86,7 +86,7 @@ export default async function GoalHub({ params }: PageProps<"/[locale]/[goal]">)
           {goal.scenarios.map((s) => (
             <li
               key={s.title}
-              className="group relative flex flex-col justify-between gap-5 rounded-[22px] border border-line bg-bg p-7 transition-colors hover:border-accent/40"
+              className="card-fill group relative flex flex-col justify-between gap-5 rounded-[22px] border border-line bg-bg p-7"
             >
               <div>
                 <h3 className="text-[20px] font-medium leading-snug text-ink">{s.title}</h3>

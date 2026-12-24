@@ -5,7 +5,8 @@ import { localePath, locales, type Dictionary, type Locale } from "@/lib/i18n";
 import { Disclosure } from "./Disclosure";
 import { HeaderFrame } from "./HeaderFrame";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { ArrowUpRight, ChevronDown, CloseIcon, MenuIcon } from "./icons";
+import { NavLink } from "./NavLink";
+import { ArrowUpRight, ChevronDown, CloseIcon, MenuIcon, StarMark } from "./icons";
 
 /** Uses the uploaded /logo.png (white "Can" + red maple leaf + red "Merge"); dark pill on white headers keeps contrast. */
 export function Logo({ href, tone = "dark" }: { href: string; tone?: "dark" | "light" }) {
@@ -41,25 +42,15 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
     { label: t.nav.updates, href: p("/updates") },
   ];
 
-  // Mobile menu rows: full-bleed, one per line; hover and the open submenu fill with the brand red.
+  // Mobile menu rows: full-bleed, one per line; hover and the active page fill with the brand red.
   const row =
-    "flex min-h-12 w-full items-center gap-2.5 px-[30px] text-[17px] font-medium text-ink no-underline transition-colors hover:bg-accent hover:text-white";
+    "flex min-h-12 w-full items-center gap-2.5 px-[30px] text-[17px] font-medium text-ink no-underline transition-colors hover:bg-accent hover:text-white aria-[current]:bg-accent aria-[current]:text-white";
 
   const goalsMenu = (
-    <div className="grid gap-8 lg:grid-cols-12">
+    <div className="grid grid-cols-12 gap-8">
       {/* Finovate left featured dark-crimson card with bottom-right oversized geometric brand-red mark */}
-      <div className="band-deep relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[18px] p-6 lg:col-span-3">
-        <svg
-          aria-hidden
-          viewBox="0 0 120 120"
-          className="pointer-events-none absolute -right-8 -bottom-8 -z-10 h-44 w-44 text-brand opacity-90"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={18}
-          strokeLinecap="round"
-        >
-          <path d="M60 12v96M18.4 36l83.2 48M101.6 36 18.4 84" />
-        </svg>
+      <div className="band-deep relative isolate flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[18px] p-6 col-span-3">
+        <StarMark className="-right-8 -bottom-8 h-44 w-44 opacity-90" />
 
         <p className="max-w-[16ch] text-xl font-medium leading-snug text-white">
           {t.nav.notSure}
@@ -78,34 +69,34 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
               <ArrowUpRight />
             </span>
           </Link>
-          <Link
+          <NavLink
             href={p("/goals")}
-            className="relative z-10 self-start text-[13px] font-medium text-rose-soft underline hover:text-white"
+            className="relative z-10 self-start text-[13px] font-medium text-rose-soft underline hover:text-white aria-[current=page]:text-white"
           >
             Explore all {goals.length} goals
-          </Link>
+          </NavLink>
         </div>
       </div>
 
-      {/* Right clean 3-column borderless category grid */}
-      <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-3">
+      {/* Groups flow down three balanced columns, so the menu fits short laptop screens */}
+      <div className="col-span-9 -mb-6 columns-3 gap-8">
         {goals.map((g) => (
-          <div key={g.slug}>
-            <Link
+          <div key={g.slug} className="break-inside-avoid pb-6">
+            <NavLink
               href={p(`/${g.slug}`)}
-              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted no-underline transition-colors hover:text-accent"
+              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted no-underline transition-colors hover:text-accent aria-[current=page]:text-accent"
             >
               {g.title}
-            </Link>
+            </NavLink>
             <ul className="mt-3 space-y-2 text-[14px]">
               {programs.filter((pr) => pr.goal === g.slug).map((pr) => (
                 <li key={pr.slug}>
-                  <Link
+                  <NavLink
                     href={p(`/${g.slug}/${pr.slug}`)}
-                    className="text-ink no-underline transition-colors hover:text-accent"
+                    className="text-ink no-underline transition-colors hover:text-accent aria-[current=page]:text-accent"
                   >
                     {pr.title}
-                  </Link>
+                  </NavLink>
                 </li>
               ))}
             </ul>
@@ -124,6 +115,7 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
             <Disclosure
               className="group"
+              openOnHover
               summary={
                 <>
                   <span>{t.nav.goals}</span>
@@ -132,26 +124,20 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
                   </span>
                 </>
               }
-              summaryClass="flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-muted group-data-[overlay=true]/hdr:text-white group-data-[overlay=true]/hdr:hover:bg-white/15 group-open:bg-bg group-open:text-ink! group-open:shadow-sm group-open:hover:bg-bg!"
-              panelClass="absolute inset-x-5 top-full mt-2 max-h-[78vh] overflow-y-auto rounded-[24px] border border-line bg-muted p-6 text-ink shadow-float sm:inset-x-8 sm:p-8"
+              summaryClass="flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-muted group-has-[[aria-current]]:bg-muted group-has-[[aria-current]]:text-accent group-data-[overlay=true]/hdr:text-white group-data-[overlay=true]/hdr:hover:bg-white/15 group-open:bg-bg group-open:text-ink! group-open:shadow-sm group-open:hover:bg-bg!"
+              panelClass="absolute inset-x-5 top-full mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto [scrollbar-width:none] rounded-[24px] border border-line bg-muted p-6 text-ink shadow-float sm:inset-x-8"
             >
               {goalsMenu}
             </Disclosure>
-            {links.map((l) => (
-              <Link
+            {[...links, { label: "Eligibility", href: p("/check") }].map((l) => (
+              <NavLink
                 key={l.href}
                 href={l.href}
-                className="rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-muted hover:text-accent group-data-[overlay=true]/hdr:text-white/95 group-data-[overlay=true]/hdr:hover:bg-white/15 group-data-[overlay=true]/hdr:hover:text-white"
+                className="rounded-full px-4 py-2 text-[15px] font-medium text-ink no-underline transition-colors hover:bg-muted hover:text-accent aria-[current]:bg-muted aria-[current]:text-accent group-data-[overlay=true]/hdr:text-white/95 group-data-[overlay=true]/hdr:hover:bg-white/15 group-data-[overlay=true]/hdr:hover:text-white"
               >
                 {l.label}
-              </Link>
+              </NavLink>
             ))}
-            <Link
-              href={p("/check")}
-              className="ml-1 rounded-full bg-muted px-4 py-1.5 text-[14px] font-semibold text-ink no-underline transition-colors hover:bg-accent hover:text-white group-data-[overlay=true]/hdr:bg-white group-data-[overlay=true]/hdr:text-ink group-data-[overlay=true]/hdr:hover:bg-rose-soft"
-            >
-              Eligibility
-            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -172,11 +158,11 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
                 </>
               }
               summaryClass="flex h-12 w-12 items-center justify-center rounded-full border border-transparent bg-dark text-white transition-colors hover:bg-accent group-data-[overlay=true]/hdr:border-white/30"
-              panelClass="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain bg-muted text-ink shadow-float"
+              panelClass="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain [scrollbar-width:none] bg-muted text-ink shadow-float"
             >
               <nav aria-label="Mobile">
                 <details className="group/goals">
-                  <summary className={`${row} group-open/goals:bg-accent group-open/goals:text-white`}>
+                  <summary className={`${row} group-has-[[aria-current]]/goals:bg-accent group-has-[[aria-current]]/goals:text-white`}>
                     {t.nav.goals}
                     <svg aria-hidden width={12} height={7} viewBox="0 0 12 7" fill="currentColor" className="transition-transform group-open/goals:rotate-180">
                       <path d="M0 0h12L6 7z" />
@@ -185,18 +171,18 @@ export function Header({ locale, t, goals, programs }: { locale: Locale; t: Dict
                   <ul>
                     {goals.map((g) => (
                       <li key={g.slug}>
-                        <Link href={p(`/${g.slug}`)} className={row}>{g.title}</Link>
+                        <NavLink href={p(`/${g.slug}`)} className={row}>{g.title}</NavLink>
                       </li>
                     ))}
                     <li>
-                      <Link href={p("/goals")} className={row}>Explore all {goals.length} goals</Link>
+                      <NavLink href={p("/goals")} className={row}>Explore all {goals.length} goals</NavLink>
                     </li>
                   </ul>
                 </details>
                 <ul>
                   {[...links, { label: t.cta.check, href: p("/check") }, { label: t.nav.book, href: p("/book") }].map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className={row}>{l.label}</Link>
+                      <NavLink href={l.href} className={row}>{l.label}</NavLink>
                     </li>
                   ))}
                 </ul>

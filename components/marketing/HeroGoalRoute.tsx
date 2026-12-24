@@ -25,9 +25,9 @@ export interface RouteInfo {
  * Both share `goal` state so picking a goal updates the Hero CTA and route details.
  * Mobile keeps natural hero height so #hero-title, "What's your goal?", and primary CTA stay <= 812px (§5.2).
  */
-export function HeroGoalRoute({ heading, subtitle, image, routes, checkHref, bookHref, labels }: {
-  heading: ReactNode;
-  image: StockImage;
+export function HeroGoalRoute({ slides, subtitle, routes, checkHref, bookHref, labels }: {
+  /** The first slide is the page's own headline; the bottom tabs (desktop and tablet) switch to the others. */
+  slides: { tab: string; meta?: string; heading: ReactNode; image: StockImage }[];
   subtitle: string;
   routes: RouteInfo[];
   checkHref: string;
@@ -36,16 +36,13 @@ export function HeroGoalRoute({ heading, subtitle, image, routes, checkHref, boo
 }) {
   const [goal, setGoal] = useState<GoalSlug | null>(null);
   const [heroTab, setHeroTab] = useState(0);
+  const [loaded, setLoaded] = useState([0]); // the other photos download on first hover, focus or click
   const route = routes.find((r) => r.goal === goal);
   const pick = (g: GoalSlug) => {
     setGoal(g);
     track("goal_picked", { goal: g });
   };
-  const heroTabs = [
-    { label: "Licensed RCIC Practice", meta: "R531343" },
-    { label: "Express Entry & PNP", meta: "02" },
-    { label: "Fixed Written Fees", meta: "03" },
-  ];
+  const load = (i: number) => setLoaded((l) => (l.includes(i) ? l : [...l, i]));
 
   return (
     <>
@@ -54,7 +51,20 @@ export function HeroGoalRoute({ heading, subtitle, image, routes, checkHref, boo
           aria-labelledby="hero-title"
           className="relative isolate flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] bg-dark text-white sm:min-h-[calc(100svh-40px)]"
         >
-          <Image src={image.src} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+          {slides.map(
+            (s, i) =>
+              loaded.includes(i) && (
+                <Image
+                  key={s.tab}
+                  src={s.image.src}
+                  alt=""
+                  fill
+                  priority={i === 0}
+                  sizes="100vw"
+                  className={`-z-20 object-cover transition-opacity duration-700 ${i === 0 || i === heroTab ? "" : "opacity-0"}`}
+                />
+              ),
+          )}
           {/* Top scrim keeps overlaid header links >=7:1; left/bottom scrim anchors white headline & CTA */}
           <div
             aria-hidden
@@ -63,13 +73,17 @@ export function HeroGoalRoute({ heading, subtitle, image, routes, checkHref, boo
 
           <div className="container-page flex flex-1 items-center justify-between gap-8 pt-22 pb-7 sm:pt-28 sm:pb-10">
             <div className="max-w-3xl">
-              {heading}
+              <h1 id="hero-title" className="max-w-3xl font-medium leading-[1.06] tracking-[-0.03em]">
+                <span key={heroTab} className={loaded.length > 1 ? "swap-in inline-block" : undefined}>
+                  {slides[heroTab].heading}
+                </span>
+              </h1>
               <p className="measure mt-3 text-[15px] text-white/85 sm:mt-5 sm:text-lg">{subtitle}</p>
 
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">
                 <Link
                   href={goal ? `${checkHref}?goal=${goal}` : checkHref}
-                  className="group inline-flex items-center gap-1.5 rounded-full no-underline focus-visible:outline-white"
+                  className="group inline-flex items-center rounded-full no-underline focus-visible:outline-white"
                   onClick={() => track("check_started")}
                 >
                   <span className="btn bg-accent px-6 text-white group-hover:bg-white group-hover:text-dark">{labels.check}</span>
@@ -102,22 +116,28 @@ export function HeroGoalRoute({ heading, subtitle, image, routes, checkHref, boo
           {/* Paper bottom 3-tab frosted/white bar (desktop/tablet only) */}
           <div className="container-page hidden pb-8 md:block">
             <div className="grid grid-cols-3 gap-4">
-              {heroTabs.map((tab, idx) => {
+              {slides.map((slide, idx) => {
                 const active = heroTab === idx;
                 return (
                   <button
-                    key={tab.label}
+                    key={slide.tab}
                     type="button"
-                    onClick={() => setHeroTab(idx)}
+                    aria-pressed={active}
+                    onPointerEnter={() => load(idx)}
+                    onFocus={() => load(idx)}
+                    onClick={() => {
+                      load(idx);
+                      setHeroTab(idx);
+                    }}
                     className={`flex h-[50px] items-center justify-between rounded-[var(--radius)] px-5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors ${
                       active
                         ? "bg-bg text-ink"
-                        : "border border-white/20 bg-white/15 text-white hover:bg-white/25"
+                        : "border border-white/20 bg-white/15 text-white backdrop-blur-md hover:bg-white/30"
                     }`}
                   >
-                    <span>{tab.label}</span>
-                    {idx === 0 && (
-                      <span className={`font-mono text-[11px] ${active ? "text-accent" : "text-rose-soft"}`}>{tab.meta}</span>
+                    <span>{slide.tab}</span>
+                    {slide.meta && (
+                      <span className={`font-mono text-[11px] ${active ? "text-accent" : "text-rose-soft"}`}>{slide.meta}</span>
                     )}
                   </button>
                 );

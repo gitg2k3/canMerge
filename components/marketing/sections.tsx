@@ -284,11 +284,11 @@ export function Avatar({ c, size = 64, tone = "dark" }: { c: Consultant; size?: 
 export function ConsultantCard({ c, profileHref, bookHref }: { c: Consultant; profileHref: string; bookHref: string }) {
   const avatarSize = c.isLicensed ? 152 : 136;
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-bg transition-colors hover:border-accent">
+    <article className="card-fill group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-bg">
       <div className="flex flex-1 items-center justify-center px-6 py-8">
         <div
           style={{ width: avatarSize, height: avatarSize }}
-          className="flex items-center justify-center overflow-hidden rounded-full transition-transform duration-300 group-hover:scale-[1.02]"
+          className="flex items-center justify-center overflow-hidden rounded-full"
         >
           {c.photo ? (
             <Image src={c.photo} alt={c.name} width={avatarSize} height={avatarSize} className="h-full w-full object-cover" />
@@ -301,7 +301,7 @@ export function ConsultantCard({ c, profileHref, bookHref }: { c: Consultant; pr
       <div className="mt-auto flex items-center justify-between gap-3 border-t border-line p-5">
         <div className="min-w-0">
           <h3 className="text-[18px] font-medium leading-snug text-ink">
-            <Link href={profileHref} className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent">
+            <Link href={profileHref} className="text-ink no-underline after:absolute after:inset-0">
               {c.name}
             </Link>
           </h3>
@@ -318,7 +318,7 @@ export function ConsultantCard({ c, profileHref, bookHref }: { c: Consultant; pr
           )}
           <p className="mt-1 text-[12px] text-ink-muted">Speaks {c.languages.join(", ")}</p>
         </div>
-        <span aria-hidden className="btn-arrow h-[42px] w-[42px] shrink-0 bg-muted group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+        <span aria-hidden className="btn-arrow h-[42px] w-[42px] shrink-0 bg-muted">
           <ArrowUpRight />
         </span>
       </div>
@@ -366,12 +366,12 @@ export function ToolCards({ tools }: { tools: { title: string; body: string; hre
         return (
           <li
             key={t.href}
-            className={`card group relative flex min-h-[240px] flex-col justify-between rounded-[var(--radius-lg)] p-6 sm:p-7 transition-transform hover:-translate-y-0.5 ${
+            className={`card group relative flex min-h-[240px] flex-col justify-between rounded-[var(--radius-lg)] p-6 sm:p-7 ${
               idx === 0
                 ? "band-deep border-transparent"
                 : dark
                   ? "band-dark border-transparent"
-                  : "bg-muted"
+                  : "card-fill bg-muted"
             }`}
           >
             <div>
@@ -379,7 +379,7 @@ export function ToolCards({ tools }: { tools: { title: string; body: string; hre
                 Calculator {String(idx + 1).padStart(2, "0")}
               </span>
               <h3 className={`mt-3 text-xl ${dark ? "text-white" : "text-ink"}`}>
-                <Link href={t.href} className={`no-underline after:absolute after:inset-0 ${dark ? "text-white" : "text-ink group-hover:text-accent"}`}>{t.title}</Link>
+                <Link href={t.href} className={`no-underline after:absolute after:inset-0 ${dark ? "text-white" : "text-ink"}`}>{t.title}</Link>
               </h3>
               <p className={`mt-2 text-[15px] ${dark ? "text-white/80" : "text-ink-muted"}`}>{t.body}</p>
             </div>
@@ -388,7 +388,7 @@ export function ToolCards({ tools }: { tools: { title: string; body: string; hre
               className={`btn-arrow mt-6 self-end ${
                 dark
                   ? "border-white/25 bg-white/10 text-white group-hover:border-white group-hover:bg-white group-hover:text-dark"
-                  : "bg-bg group-hover:border-accent group-hover:bg-accent group-hover:text-white"
+                  : "bg-bg"
               }`}
             >
               <ArrowUpRight />

@@ -42,12 +42,12 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
             return (
               <li
                 key={t.slug}
-                className={`card group relative flex min-h-[250px] flex-col justify-between rounded-[24px] p-7 transition-transform hover:-translate-y-0.5 sm:p-8 ${span} ${
+                className={`card group relative flex min-h-[250px] flex-col justify-between rounded-[24px] p-7 sm:p-8 ${span} ${
                   isDeep
                     ? "band-deep border-transparent"
                     : isDark
                       ? "band-dark border-transparent"
-                      : "border-line/60 bg-muted"
+                      : "card-fill border-line/60 bg-muted"
                 }`}
               >
                 <div>
@@ -62,7 +62,7 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
                     <Link
                       href={p(`/tools/${t.slug}`)}
                       className={`no-underline after:absolute after:inset-0 ${
-                        inverted ? "text-white" : "text-ink group-hover:text-accent"
+                        inverted ? "text-white" : "text-ink"
                       }`}
                     >
                       {t.title}
@@ -77,7 +77,7 @@ export default async function ToolsPage({ params }: PageProps<"/[locale]/tools">
                   className={`btn-arrow mt-7 self-end ${
                     inverted
                       ? "border-white/25 bg-white/10 text-white group-hover:border-white group-hover:bg-white group-hover:text-dark"
-                      : "bg-bg group-hover:border-accent group-hover:bg-accent group-hover:text-white"
+                      : "bg-bg"
                   }`}
                 >
                   <ArrowUpRight />

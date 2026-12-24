@@ -70,7 +70,7 @@ export default async function GuidesPage({ params, searchParams }: PageProps<"/[
             {guides.map((g) => (
               <li
                 key={g.slug}
-                className="group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-bg shadow-[var(--shadow-card)] transition-colors hover:border-accent/40"
+                className="card-fill group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-bg shadow-[var(--shadow-card)]"
               >
                 <div className="relative h-48 overflow-hidden bg-dark">
                   <Image
@@ -78,7 +78,7 @@ export default async function GuidesPage({ params, searchParams }: PageProps<"/[
                     alt=""
                     fill
                     sizes="(min-width: 768px) 45vw, 100vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                 </div>
                 <div className="flex flex-1 flex-col justify-between gap-6 p-7 sm:p-8">
@@ -92,7 +92,7 @@ export default async function GuidesPage({ params, searchParams }: PageProps<"/[
                     <h2 className="text-[24px] leading-snug font-medium tracking-[-0.015em] text-ink">
                       <Link
                         href={p(`/guides/${g.slug}`)}
-                        className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent"
+                        className="text-ink no-underline after:absolute after:inset-0"
                       >
                         {g.title}
                       </Link>
@@ -106,7 +106,7 @@ export default async function GuidesPage({ params, searchParams }: PageProps<"/[
                     </p>
                     <span
                       aria-hidden
-                      className="flex h-11 w-11 items-center justify-center rounded-full bg-muted text-ink transition-colors group-hover:bg-dark group-hover:text-white"
+                      className="btn-arrow bg-muted"
                     >
                       <ArrowUpRight />
                     </span>

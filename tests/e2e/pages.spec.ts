@@ -14,7 +14,8 @@ const PAGES = [
 
 for (const width of [375, 1280]) {
   test.describe(`axe at ${width}px`, () => {
-    test.use({ viewport: { width, height: 900 } });
+    // Reduced motion: scan the settled page, not a half-faded one.
+    test.use({ viewport: { width, height: 900 }, contextOptions: { reducedMotion: "reduce" } });
     for (const path of PAGES) {
       test(path, async ({ page }) => {
         await page.goto(path);
@@ -25,6 +26,20 @@ for (const width of [375, 1280]) {
     }
   });
 }
+
+test.describe("cards filled on hover stay readable", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+  for (const path of ["/", "/goals", "/pr", "/tools", "/team", "/stories", "/updates", "/guides"]) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      const card = page.locator("main .card-fill").first();
+      await card.hover();
+      await expect(card).toHaveCSS("background-color", "rgb(200, 22, 29)");
+      const { violations } = await new AxeBuilder({ page }).include("main .card-fill:hover").withRules(["color-contrast"]).analyze();
+      expect(violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ")))).toEqual([]);
+    });
+  }
+});
 
 test("a story without consent never renders, and isn't listed (C3)", async ({ page }) => {
   expect((await page.goto("/stories/sample-story-4"))?.status()).toBe(404);

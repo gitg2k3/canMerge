@@ -117,7 +117,7 @@ export function DrawHistoryChart({ draws }: { draws: Draw[] }) {
           aria-label={`Express Entry CRS cut-off scores, ${formatDate(pts[0].date)} to ${formatDate(pts.at(-1)!.date)}. Full data in the table below.`}
         >
           <title id="draw-chart-title">
-            Express Entry CRS cut-off scores, {formatDate(pts[0].date)} to {formatDate(pts.at(-1)!.date)}. Full data in the table below.
+            {`Express Entry CRS cut-off scores, ${formatDate(pts[0].date)} to ${formatDate(pts.at(-1)!.date)}. Full data in the table below.`}
           </title>
           {ticks.map((v) => (
             <g key={v}>

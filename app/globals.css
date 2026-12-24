@@ -12,6 +12,7 @@
   /* Accessible red for buttons, links and focus: 5.85:1 on white, 5.29:1 on --bg-muted. */
   --accent: #c8161d;
   --accent-hover: #a31218;
+  --fill: #c8161d; /* same red as --accent, but not recoloured inside a hovered .card-fill */
   /* Deep crimson & charcoal dark surfaces */
   --deep: #6e0f14;
   --deep-2: #8a151b;
@@ -44,6 +45,7 @@
   --color-rose-soft: var(--rose-soft);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-fill: var(--fill);
   --color-accent-contrast: var(--accent-contrast);
   --color-success: var(--success);
   --color-warning: var(--warning);
@@ -102,8 +104,9 @@
       line-height: 1.05;
     }
     h2 {
-      font-size: 44px;
-      line-height: 1.12;
+      font-size: 48px;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
     }
     h3 {
       font-size: 23px;
@@ -152,7 +155,7 @@
   background: var(--accent);
   color: var(--accent-contrast);
   &:hover {
-    background: var(--accent-hover);
+    background: var(--surface-dark);
   }
 }
 
@@ -227,6 +230,7 @@
   justify-content: center;
   width: 46px;
   height: 46px;
+  overflow: hidden;
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
@@ -236,6 +240,76 @@
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-contrast);
+  }
+}
+
+/* Hover motion, timed like Finovate: the arrow leaves through the top and comes back from below. */
+@keyframes arrow-roll {
+  49% { transform: translateY(-34px); }
+  50% { transform: translateY(34px); }
+}
+@media (hover: hover) {
+  .group:hover .btn-arrow > svg,
+  .btn-arrow:hover > svg {
+    animation: arrow-roll 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .group:hover > .btn-primary { background: var(--surface-dark); }
+}
+
+/* Typed so a card's colours fade together on hover. */
+@property --text { syntax: "<color>"; inherits: true; initial-value: #1d1d1f; }
+@property --text-muted { syntax: "<color>"; inherits: true; initial-value: #5c5c62; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #c8161d; }
+
+/* Card that fills with brand red on hover or keyboard focus. Text recolours through the tokens it already uses. */
+.card-fill {
+  transition: background-color 0.3s, border-color 0.3s, --text 0.3s, --text-muted 0.3s, --accent 0.3s;
+}
+@custom-variant filled {
+  @media (hover: hover) {
+    &:hover { @slot; }
+  }
+  &:has(:focus-visible) { @slot; }
+}
+.card-fill {
+  @variant filled {
+    --text: #ffffff;
+    --text-muted: #ffffff;
+    --accent: #ffffff;
+    --border: rgba(255, 255, 255, 0.3);
+    --bg: rgba(255, 255, 255, 0.1);
+    --bg-muted: rgba(255, 255, 255, 0.1);
+    background: var(--fill);
+    border-color: var(--fill);
+    & .btn-arrow {
+      background: var(--surface-dark);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    & .eyebrow {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    & :focus-visible { outline-color: var(--surface-dark); }
+  }
+}
+
+/* Swapped-in text or slide. */
+@keyframes swap-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+.swap-in { animation: swap-in 0.5s ease-out; }
+
+/* Decorative star turns as it crosses the screen; still where scroll timelines aren't supported. */
+@keyframes star-turn {
+  to { transform: rotate(-180deg); }
+}
+@supports (animation-timeline: view()) {
+  @media (width >= 1024px) {
+    .star-turn {
+      animation: star-turn linear both;
+      animation-timeline: view();
+    }
   }
 }
 
@@ -280,6 +354,7 @@
 @media (prefers-reduced-motion: reduce) {
   .script-cycler > span { animation: none; opacity: 0; }
   .script-cycler > span:nth-child(1) { opacity: 1; }
+  .swap-in, .star-turn, .btn-arrow > svg { animation: none !important; }
   *, *::before, *::after { transition-duration: 0ms !important; scroll-behavior: auto !important; }
 }
 

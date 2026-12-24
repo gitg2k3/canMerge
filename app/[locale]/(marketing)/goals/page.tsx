@@ -178,7 +178,7 @@ export default async function GoalsPage({ params }: PageProps<"/[locale]/goals">
             return (
               <article
                 key={g.slug}
-                className="group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-muted transition-colors hover:bg-muted/80"
+                className="card-fill group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-muted"
               >
                 <div className="relative h-44 overflow-hidden bg-dark">
                   <Image
@@ -186,11 +186,11 @@ export default async function GoalsPage({ params }: PageProps<"/[locale]/goals">
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 22vw, 50vw"
-                    className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                   <span
                     aria-hidden
-                    className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs font-semibold bg-accent text-white"
+                    className="absolute top-3.5 left-3.5 flex h-10 w-10 items-center justify-center rounded-full font-mono text-xs font-semibold bg-fill text-white"
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </span>
@@ -202,14 +202,14 @@ export default async function GoalsPage({ params }: PageProps<"/[locale]/goals">
                       <h3 className="text-[19px] font-medium leading-snug text-ink">
                         <Link
                           href={p(`/${g.slug}`)}
-                          className="text-ink no-underline after:absolute after:inset-0 group-hover:text-accent"
+                          className="text-ink no-underline after:absolute after:inset-0"
                         >
                           {g.title}
                         </Link>
                       </h3>
                       <span
                         aria-hidden
-                        className="mt-0.5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="btn-arrow h-10 w-10 bg-bg"
                       >
                         <ArrowUpRight />
                       </span>
@@ -243,7 +243,7 @@ export default async function GoalsPage({ params }: PageProps<"/[locale]/goals">
               <span className="text-sm font-semibold text-white">Check my eligibility</span>
               <span
                 aria-hidden
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-bg text-accent transition-transform group-hover:scale-105"
+                className="btn-arrow h-10 w-10 border-transparent text-accent group-hover:bg-dark group-hover:text-white"
               >
                 <ArrowUpRight />
               </span>
@@ -317,9 +317,9 @@ export default async function GoalsPage({ params }: PageProps<"/[locale]/goals">
             Government fees are paid directly to IRCC or the province. Our professional fees are quoted upfront in
             writing.
           </p>
-          <Link href={p("/book")} className="group mt-7 inline-flex items-center gap-1.5 rounded-full no-underline">
+          <Link href={p("/book")} className="group mt-7 inline-flex items-center rounded-full no-underline">
             <span className="btn btn-primary">Schedule a call</span>
-            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-accent-hover">
+            <span aria-hidden className="btn-arrow border-transparent bg-accent text-white group-hover:bg-dark">
               <ArrowUpRight />
             </span>
           </Link>

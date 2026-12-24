@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ConsentBanner } from "@/components/marketing/ConsentBanner";
 import { Footer } from "@/components/marketing/Footer";
 import { Header } from "@/components/marketing/Header";
+import { ScrollReveal } from "@/components/marketing/ScrollReveal";
 import { StickyMobileBar } from "@/components/marketing/StickyMobileBar";
 import { JsonLd } from "@/components/marketing/sections";
 import { getGoals, getPrograms, getSettings } from "@/lib/data";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           whatsapp={settings.whatsapp}
           whatsappLabel={t.cta.whatsapp}
         />
+        <ScrollReveal />
         <ConsentBanner t={t.consent} />
         <JsonLd
           data={{
